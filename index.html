@@ -188,6 +188,7 @@ details.ans[open] summary::before{content:"▾ ";}
 .locked{font-size:13px;color:var(--muted);margin-top:2px}
 .anstoggle{font:inherit;font-weight:700;font-size:14px;width:100%;display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(2,12,22,.45);color:var(--ink);cursor:pointer}
 .anstoggle:hover{border-color:var(--glow)}
+.lame{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--krill);color:#2a0a05;font-size:11px;font-weight:800;letter-spacing:.5px;vertical-align:1px;transform:rotate(-2deg)}
 .anstoggle .chev{color:var(--glow);transition:transform .15s}
 .anstoggle[aria-expanded="true"]{border-radius:12px 12px 0 0;border-bottom-color:transparent}
 .anstoggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
@@ -555,7 +556,7 @@ function viewToday(c) {
       <div class="chips" role="group" aria-label="Who are you?">${chips}</div>${addForm}
       <label for="paste" class="sub" style="display:block;margin:0 0 6px">Your Krillion share</label>
       <textarea id="paste" placeholder="Krillion #${c.cd} 🦐&#10;305&#10;&#10;🐟🦑🐟🦑🏮🫧🐟">${esc(state.draft)}</textarea>
-      <button type="button" class="anstoggle" id="ansToggle" aria-expanded="${state.showAnswers}" aria-controls="ansBox"><span>Add your answers <span style="color:var(--muted);font-weight:600">(optional)</span></span><span class="chev" aria-hidden="true">▾</span></button>
+      <button type="button" class="anstoggle" id="ansToggle" aria-expanded="${state.showAnswers}" aria-controls="ansBox"><span>Add your answers <span style="color:var(--muted);font-weight:600">(optional)</span> <span class="lame">DON'T BE LAME</span></span><span class="chev" aria-hidden="true">▾</span></button>
       <div id="ansBox" ${state.showAnswers ? "" : "hidden"}>
         <p class="rule">Type <b>one answer per line, in the same order as the prompts</b> (line 1 = prompt 1). They're saved with the dive number in the share you paste above, so a late post for yesterday keeps yesterday's answers. Numbers like <code>1.</code> are fine. Put <code>-</code> on a line to skip one. 7 lines max.</p>
         <label for="answers" class="sub" style="display:block;margin:0 0 6px">Your answers</label>
