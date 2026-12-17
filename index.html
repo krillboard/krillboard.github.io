@@ -37,15 +37,32 @@ body{
   background-attachment:fixed;
   font-size:15px; line-height:1.45;
 }
+.rays{position:fixed;inset:0 0 auto 0;height:70vh;pointer-events:none;z-index:0;opacity:.55;
+  background:repeating-conic-gradient(from 195deg at 50% -12%,rgba(170,235,255,.09) 0deg 4deg,transparent 4deg 13deg);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,transparent 100%);
+  animation:sway 14s ease-in-out infinite alternate}
+@keyframes sway{from{transform:translateX(-2%) skewX(-2deg)}to{transform:translateX(2%) skewX(2deg)}}
+.jelly{position:fixed;z-index:0;pointer-events:none;width:46px;height:40px;border-radius:50% 50% 18% 18%/60% 60% 30% 30%;
+  background:radial-gradient(circle at 50% 35%,rgba(255,170,230,.55),rgba(190,120,255,.18) 60%,transparent 72%);
+  filter:drop-shadow(0 0 14px rgba(230,140,255,.45));animation:drift 26s ease-in-out infinite}
+.jelly::after{content:"";position:absolute;left:18%;right:18%;top:78%;height:46px;
+  background:repeating-linear-gradient(90deg,rgba(255,180,240,.35) 0 2px,transparent 2px 7px);
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent);mask-image:linear-gradient(180deg,#000,transparent)}
+.jelly.j1{left:6%;top:58%}
+.jelly.j2{right:7%;top:30%;transform:scale(.7);animation-duration:32s;animation-delay:-9s}
+.jelly.j3{left:78%;top:78%;transform:scale(.5);animation-duration:38s;animation-delay:-17s}
+@keyframes drift{0%,100%{translate:0 0}50%{translate:18px -60px}}
 .bubbles{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 .bubbles span{position:absolute;bottom:-30px;border:1.5px solid rgba(180,235,255,.35);border-radius:50%;animation:rise linear infinite}
 @keyframes rise{to{transform:translateY(-110vh) translateX(20px);opacity:0}}
-@media (prefers-reduced-motion: reduce){.bubbles{display:none}}
+@media (prefers-reduced-motion: reduce){.bubbles{display:none}.rays,.jelly,.sk{animation:none}}
 
 .wrap{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:22px 16px 60px;display:flex;flex-direction:column;gap:18px}
 header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
 .brand h1{font-family:var(--display);font-weight:700;font-size:38px;letter-spacing:.5px;margin:0;line-height:1}
 .brand h1 b{color:var(--krill);font-weight:700}
+.brand h1 .sonar{display:inline-block;width:10px;height:10px;margin-left:8px;vertical-align:middle;border-radius:50%;background:var(--glow);box-shadow:0 0 0 0 rgba(95,230,240,.6);animation:ping 2.4s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 14px rgba(95,230,240,0)}100%{box-shadow:0 0 0 0 rgba(95,230,240,0)}}
 .brand p{margin:6px 0 0;color:var(--muted);font-size:14px}
 .clock{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-variant-numeric:tabular-nums}
 .clock .dive{font-family:var(--display);font-size:18px;font-weight:600}
@@ -56,11 +73,12 @@ header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-be
 nav{display:flex;gap:6px;background:rgba(2,12,22,.45);border:1px solid var(--line);border-radius:999px;padding:5px;overflow-x:auto}
 nav a{flex:1;text-align:center;white-space:nowrap;padding:9px 14px;border-radius:999px;color:var(--muted);text-decoration:none;font-weight:700;font-size:14px}
 nav a:hover{color:var(--ink);background:var(--card)}
-nav a[aria-current="page"]{background:var(--glow);color:#032130}
+nav a[aria-current="page"]{background:linear-gradient(135deg,var(--glow),#7fb4ff);color:#032130;box-shadow:0 0 18px rgba(95,230,240,.35)}
 a:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid var(--gem);outline-offset:2px}
 
 .banner{border:1px dashed rgba(255,212,107,.5);background:rgba(255,212,107,.08);color:#ffe7ad;border-radius:14px;padding:10px 14px;font-size:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;backdrop-filter:blur(6px)}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;backdrop-filter:blur(6px);overflow:hidden}
+.card::before{content:"";position:absolute;left:18px;right:18px;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--glow),var(--krill),transparent);opacity:.7}
 .card h2{font-family:var(--display);font-weight:600;font-size:21px;margin:0 0 4px;text-wrap:balance}
 .card .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -93,6 +111,14 @@ textarea::placeholder{color:#6d90a5}
 .rows{display:flex;flex-direction:column;gap:8px}
 .row{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:rgba(2,12,22,.38);border:1px solid transparent}
 .row.me{border-color:rgba(255,125,110,.45)}
+.row.top{background:linear-gradient(90deg,rgba(255,212,107,.13),rgba(2,12,22,.38) 60%);border-color:rgba(255,212,107,.35)}
+.meter{height:4px;border-radius:9px;background:rgba(2,12,22,.6);margin-top:5px;max-width:240px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--glow),#7b8cff,var(--krill))}
+.pts.off b{color:#5f7d90}
+.skel .place{border-style:solid}
+.sk{border-radius:8px;background:linear-gradient(90deg,rgba(140,210,255,.07),rgba(140,210,255,.16),rgba(140,210,255,.07));background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+.sk-a{height:14px;width:40%}.sk-b{height:12px;width:70%;margin-top:7px}.sk-c{height:22px;width:46px}
+@keyframes shimmer{to{background-position:-200% 0}}
 .place{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:15px;background:var(--card-hi);color:var(--ink)}
 .place.p1{background:var(--gem);color:#3a2700}
 .place.p2{background:#d6e6f2;color:#1b2a36}
@@ -111,10 +137,12 @@ textarea::placeholder{color:#6d90a5}
 /* standings */
 .podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:10px;margin-bottom:16px}
 .pod{border-radius:16px 16px 6px 6px;padding:14px 8px;text-align:center;background:var(--card-hi);border:1px solid var(--line)}
+.pod .md{font-size:26px;line-height:1;margin-bottom:4px}
 .pod .rk{font-family:var(--display);font-size:15px;font-weight:700;color:var(--muted)}
 .pod .nm{font-family:var(--display);font-size:20px;font-weight:700;margin:4px 0 2px;overflow-wrap:anywhere}
 .pod .tt{font-variant-numeric:tabular-nums;font-weight:800}
-.pod.g1{min-height:150px;border-color:rgba(255,212,107,.6);box-shadow:0 0 28px rgba(255,212,107,.15)}
+.pod{background:linear-gradient(180deg,var(--card-hi),rgba(2,12,22,.25))}
+.pod.g1{min-height:160px;border-color:rgba(255,212,107,.6);box-shadow:0 0 34px rgba(255,212,107,.2);background:linear-gradient(180deg,rgba(255,212,107,.16),rgba(2,12,22,.25))}
 .pod.g1 .rk{color:var(--gem)}
 .pod.g2{min-height:122px}
 .pod.g3{min-height:104px}
@@ -139,7 +167,9 @@ td.missc{color:var(--bad)}
 
 /* stats */
 .awards{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
-.award{background:rgba(2,12,22,.4);border:1px solid var(--line);border-radius:14px;padding:12px}
+.award{display:flex;gap:10px;align-items:flex-start;background:rgba(2,12,22,.4);border:1px solid var(--line);border-left:3px solid var(--glow);border-radius:14px;padding:12px}
+.award:nth-child(even){border-left-color:var(--krill)}
+.award .ai{font-size:24px;line-height:1.1}
 .award .t{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.4px}
 .award .w{font-family:var(--display);font-size:20px;font-weight:700;margin-top:4px}
 .award .d{font-size:13px;color:var(--muted)}
@@ -165,6 +195,18 @@ details.ans[open] summary::before{content:"▾ ";}
 .ansday{font-size:13px;font-weight:700;color:var(--glow);margin:8px 0 0}
 .rule{font-size:13px;color:var(--muted);margin:6px 0}
 .rule code{background:rgba(2,12,22,.6);padding:1px 5px;border-radius:5px;color:var(--ink)}
+.reset{margin-top:18px;padding:14px;border-radius:16px;border:1px solid rgba(255,125,110,.4);background:radial-gradient(120% 140% at 0% 0%,rgba(255,125,110,.16),rgba(2,12,22,.45) 60%)}
+.reset.done{border-color:rgba(111,240,176,.4);background:radial-gradient(120% 140% at 0% 0%,rgba(111,240,176,.14),rgba(2,12,22,.45) 60%)}
+.reset-top{display:flex;gap:10px;align-items:center}
+.reset-ico{font-size:28px}
+.reset h3{font-family:var(--display);font-size:19px;font-weight:700;margin:0;color:var(--krill)}
+.reset.done h3{color:var(--good)}
+.reset-top p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.reset-clock{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 8px}
+.reset-clock span{text-align:center;padding:8px 2px;border-radius:12px;background:rgba(2,12,22,.55);border:1px solid var(--line)}
+.reset-clock b{display:block;font-family:var(--display);font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.reset-clock small{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.reset-note{margin:0;font-size:13px;font-weight:700;color:#ffc6bd}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0b2a40;border:1px solid var(--glow);color:var(--ink);padding:10px 16px;border-radius:12px;font-weight:700;z-index:5;max-width:calc(100% - 32px)}
 footer{color:#5f8299;font-size:12px;text-align:center}
 @media (max-width:440px){
@@ -175,11 +217,13 @@ footer{color:#5f8299;font-size:12px;text-align:center}
 </style>
 </head>
 <body>
+<div class="rays" aria-hidden="true"></div>
+<div class="jelly j1" aria-hidden="true"></div><div class="jelly j2" aria-hidden="true"></div><div class="jelly j3" aria-hidden="true"></div>
 <div class="bubbles" aria-hidden="true" id="bubbles"></div>
 <div class="wrap">
   <header>
     <div class="brand">
-      <h1>Krill<b>board</b></h1>
+      <h1>Krill<b>board</b><span class="sonar" aria-hidden="true"></span></h1>
       <p>Daily Dive standings</p>
     </div>
     <div class="clock" aria-live="polite">
@@ -196,7 +240,7 @@ footer{color:#5f8299;font-size:12px;text-align:center}
   </nav>
   <div id="banner"></div>
   <main id="view"></main>
-  <footer>Points = sum of your 7 answers (max 700). Missing a day costs 50 points and counts as a last-place finish. New players' penalties start the day after they join. Each day closes at midnight Eastern.</footer>
+  <footer>Points = sum of your 7 answers (max 700). A missed day just scores 0. Each day closes at midnight Eastern.</footer>
 </div>
 
 <script>
@@ -206,7 +250,9 @@ const CONFIG = {
   // Leave it empty to preview the page with sample scores.
   API_URL: "https://script.google.com/macros/s/AKfycby12Fim6PtD7NtI_RpT8Zl7hkqq0nPrCH_PWN6siEuR7pJDsmPBmKhoFyb1Okk87HYgSg/exec",
   PLAYERS: ["Srikar", "Armaan", "Liv", "Niha", "Mistry"],
-  MISS_PENALTY: 50,
+  // The Great Reset: from this Krillion # on, the board only counts the new season.
+  // #161 = Wed, Dec 23, 2026. Old scores stay in the Google Sheet.
+  RESET: { day: 161, label: "The Great Reset", season: 2 },
   EPOCH_UTC: Date.UTC(2026, 6, 15), // Krillion #1 was Jul 16, 2026
   TZ: "America/New_York",
 };
@@ -284,7 +330,10 @@ function parseAnswers(text) {
 function cleanAnswers(a) {
   return Array.isArray(a) ? a.slice(0, 7).map(x => String(x == null ? "" : x).slice(0, MAX_ANSWER)) : [];
 }
-// roster: [{name, joined}] — joined = first Krillion # that can cost them a missed-day penalty (null = from season start)
+// roster: [{name, joined}] — joined = first Krillion # they're on the board for (null = from the start)
+function seasonStart(cd) { return cd >= CONFIG.RESET.day ? CONFIG.RESET.day : 0; }
+function seasonNumber(cd) { return cd >= CONFIG.RESET.day ? CONFIG.RESET.season : CONFIG.RESET.season - 1; }
+function secsToReset(cd, secsLeftToday) { return (CONFIG.RESET.day - cd - 1) * 86400 + secsLeftToday; }
 function defaultRoster() { return CONFIG.PLAYERS.map(name => ({ name, joined: null })); }
 const slug = name => name.replace(/[^A-Za-z0-9]/g, "_");
 function cleanName(raw) { return String(raw || "").replace(/\s+/g, " ").trim(); }
@@ -310,7 +359,7 @@ function validDive(d, names) {
   return d && (names || CONFIG.PLAYERS).includes(d.player) && Number.isInteger(d.day) && d.day > 0 && typeof d.tiers === "string" && /^[KDRSCPX]{7}$/.test(d.tiers);
 }
 function blankPlayer(name) {
-  return { name, total: 0, scoreSum: 0, played: 0, missed: 0, penalty: 0, places: {}, tiers: { K: 0, D: 0, R: 0, S: 0, C: 0, P: 0, X: 0 }, best: null, streak: 0 };
+  return { name, total: 0, scoreSum: 0, played: 0, missed: 0, penalty: 0, places: {}, tiers: { K: 0, D: 0, R: 0, S: 0, C: 0, P: 0, X: 0 }, best: null, worst: null, streak: 0 };
 }
 function compute(dives, cd, roster) {
   roster = roster || defaultRoster();
@@ -330,13 +379,13 @@ function compute(dives, cd, roster) {
       const entries = byDay.get(day) || new Map();
       const closed = day < cd;
       if (!entries.size && day > cd) continue;
-      // who is in this day: anyone who posted, plus everyone whose penalties had started
+      // who is in this day: anyone who posted, plus everyone already on the board that day
       const due = roster.filter(p => !entries.has(p.name) && (p.joined == null || p.joined <= day)).map(p => p.name);
-      const field = entries.size + due.length;
+      const field = entries.size; // places only count people who played
       const posted = [...entries.values()].sort((a, b) => b.score - a.score);
       const rows = posted.map(e => ({ ...e, status: "played", place: 1 + posted.filter(o => o.score > e.score).length, pts: e.score }));
       for (const n of due) {
-        rows.push(closed ? { player: n, status: "missed", place: field, pts: -CONFIG.MISS_PENALTY } : { player: n, status: "pending" });
+        rows.push(closed ? { player: n, status: "missed", pts: 0 } : { player: n, status: "pending" });
       }
       out.push({ day, closed, rows, field });
       for (const r of rows) {
@@ -345,8 +394,9 @@ function compute(dives, cd, roster) {
           p.played++; p.scoreSum += r.score; p.total += r.score; p.places[r.place] = (p.places[r.place] || 0) + 1;
           for (const c of r.tiers) p.tiers[c]++;
           if (!p.best || r.score > p.best.score) p.best = { score: r.score, day };
+          if (!p.worst || r.score < p.worst.score) p.worst = { score: r.score, day };
         } else if (r.status === "missed") {
-          p.missed++; p.total -= CONFIG.MISS_PENALTY; p.penalty += CONFIG.MISS_PENALTY; p.places[r.place] = (p.places[r.place] || 0) + 1;
+          p.missed++;
         }
       }
     }
@@ -408,15 +458,15 @@ const state = {
   addErr: "",
   answersDraft: "",
   showAnswers: false,
-  passNeeded: false,
-  pass: (() => { try { return localStorage.getItem("krillboard-pass") || ""; } catch (e) { return ""; } })(),
+  serverOk: false,   // true once real (or cached) scores have arrived
 };
 const roster = () => mergeRoster(state.rosterDocs);
 
 function dataset() {
   const cd = currentDay();
-  if (state.live.length) return { dives: state.live, sample: false, cd };
-  return { dives: sampleDives(cd).concat(state.local), sample: true, cd };
+  const from = seasonStart(cd);
+  if (CONFIG.API_URL && state.serverOk) return { dives: state.live.filter(d => d.day >= from), sample: false, cd, from };
+  return { dives: sampleDives(cd).concat(state.local).filter(d => d.day >= from), sample: true, cd, from };
 }
 function namesList(names) {
   return names.length < 2 ? names.join("") : names.slice(0, -1).join(", ") + " & " + names[names.length - 1];
@@ -453,12 +503,32 @@ function answersHtml(r, closed, mePosted) {
 function rowHtml(r, closed, mePosted) {
   const me = r.player === state.me ? " me" : "";
   if (r.status === "played") {
-    return `<div class="row${me}">${placeBadge(r)}<div class="who"><div class="nm">${esc(r.player)}</div><div class="em" aria-label="answers">${emo(r.tiers)}</div>${answersHtml(r, closed, mePosted)}</div><div class="pts"><b>${r.score}</b><small>${(r.score * 10).toLocaleString()} m</small></div></div>`;
+    return `<div class="row${me}${r.place === 1 ? " top" : ""}">${placeBadge(r)}<div class="who"><div class="nm">${esc(r.player)}</div><div class="em" aria-label="answers">${emo(r.tiers)}</div><div class="meter" aria-hidden="true"><i style="width:${Math.round(r.score / 7)}%"></i></div>${answersHtml(r, closed, mePosted)}</div><div class="pts"><b>${r.score}</b><small>${(r.score * 10).toLocaleString()} m</small></div></div>`;
   }
   if (r.status === "missed") {
-    return `<div class="row${me}">${placeBadge(r)}<div class="who"><div class="nm">${esc(r.player)}</div><div class="note">Missed the dive · counts as ${ord(r.place)}</div></div><div class="pts neg"><b>−${CONFIG.MISS_PENALTY}</b><small>penalty</small></div></div>`;
+    return `<div class="row${me}">${placeBadge(r)}<div class="who"><div class="nm">${esc(r.player)}</div><div class="note">Missed this dive</div></div><div class="pts off"><b>0</b><small>missed</small></div></div>`;
   }
   return `<div class="row${me}">${placeBadge(r)}<div class="who"><div class="nm">${esc(r.player)}</div><div class="note">Still diving…</div></div><div class="pts"><b>—</b><small>&nbsp;</small></div></div>`;
+}
+
+function resetHtml(cd) {
+  const R = CONFIG.RESET;
+  if (cd < R.day) {
+    return `<div class="reset" aria-labelledby="resetH">
+      <div class="reset-top"><span class="reset-ico" aria-hidden="true">🌊</span><div><h3 id="resetH">${R.label}</h3><p>${fmtDay(R.day)} at midnight Eastern · Dive #${R.day}</p></div></div>
+      <div class="reset-clock" id="resetClock" role="timer" aria-live="off">${countdownHtml(secsToReset(cd, secsToMidnight()))}</div>
+      <p class="reset-note">All scores reset to zero and Season ${R.season} begins. Get your last dives in.</p>
+    </div>`;
+  }
+  if (cd < R.day + 3) {
+    return `<div class="reset done"><div class="reset-top"><span class="reset-ico" aria-hidden="true">🌊</span><div><h3>Season ${R.season} is live</h3><p>${R.label} hit on ${fmtDay(R.day)}. Everyone's back at the surface.</p></div></div></div>`;
+  }
+  return "";
+}
+function countdownHtml(secs) {
+  secs = Math.max(0, secs);
+  const parts = [[Math.floor(secs / 86400), "days"], [Math.floor((secs % 86400) / 3600), "hrs"], [Math.floor((secs % 3600) / 60), "min"], [secs % 60, "sec"]];
+  return parts.map(([n, l]) => `<span><b>${String(n).padStart(2, "0")}</b><small>${l}</small></span>`).join("");
 }
 
 function viewToday(c) {
@@ -474,7 +544,7 @@ function viewToday(c) {
           <input id="newName" maxlength="20" autocomplete="off" style="flex:1;min-width:0;font:inherit;font-size:16px;color:var(--ink);background:rgba(2,12,22,.55);border:1px solid var(--line);border-radius:10px;padding:8px 10px">
           <button type="submit" class="chip" style="background:var(--glow);color:#032130;border-color:var(--glow)">Add</button>
         </div>
-        <span class="hint" style="margin:0">They can post today and any past dives. Missed-day penalties start for them tomorrow (#${c.cd + 1}).</span>
+        <span class="hint" style="margin:0">They can post today's dive and any earlier dives this season.</span>
         ${state.addErr ? `<span class="err">${esc(state.addErr)}</span>` : ""}
       </form>` : "";
   return `
@@ -483,7 +553,6 @@ function viewToday(c) {
       <h2 id="logH">Log your dive</h2>
       <p class="sub">Pick your name, then paste the share text straight from <a href="https://krillion.io/" target="_blank" rel="noopener" style="color:var(--glow)">Krillion</a>.</p>
       <div class="chips" role="group" aria-label="Who are you?">${chips}</div>${addForm}
-      ${state.passNeeded ? `<label for="pass" class="sub" style="display:block;margin:0 0 6px">Group passcode</label><input id="pass" type="password" autocomplete="off" value="${esc(state.pass)}" style="width:100%;margin-bottom:12px;font:inherit;font-size:16px;color:var(--ink);background:rgba(2,12,22,.55);border:1px solid var(--line);border-radius:10px;padding:8px 10px">` : ""}
       <label for="paste" class="sub" style="display:block;margin:0 0 6px">Your Krillion share</label>
       <textarea id="paste" placeholder="Krillion #${c.cd} 🦐&#10;305&#10;&#10;🐟🦑🐟🦑🏮🫧🐟">${esc(state.draft)}</textarea>
       <button type="button" class="anstoggle" id="ansToggle" aria-expanded="${state.showAnswers}" aria-controls="ansBox"><span>Add your answers <span style="color:var(--muted);font-weight:600">(optional)</span></span><span class="chev" aria-hidden="true">▾</span></button>
@@ -496,6 +565,7 @@ function viewToday(c) {
       <div class="preview" id="preview"></div>
       <button type="button" class="btn" id="submitBtn" disabled>Submit dive</button>
       <div class="hint" id="submitHint"></div>
+      ${resetHtml(c.cd)}
     </section>
     <section class="card" aria-labelledby="todayH">
       <h2 id="todayH">Dive #${today.day} · ${fmtDay(today.day)}</h2>
@@ -508,22 +578,23 @@ function viewToday(c) {
 
 function viewStandings(c) {
   const s = c.standings;
-  if (!c.days.length) return `<section class="card"><div class="empty">No dives yet. The first score posted starts the season.</div></section>`;
-  const pod = [s[1], s[0], s[2]].map((p, i) => p ? `<div class="pod g${[2, 1, 3][i]}"><div class="rk">${ord(p.rank)}</div><div class="nm">${esc(p.name)}</div><div class="tt">${p.total.toLocaleString()} pts</div></div>` : "<div></div>").join("");
+  if (!c.days.length) return `<section class="card"><div class="empty">No dives yet this season. The first score posted gets it going.</div></section>`;
+  const medal = { 1: "🥇", 2: "🥈", 3: "🥉" };
+  const pod = [s[1], s[0], s[2]].map((p, i) => p ? `<div class="pod g${[2, 1, 3][i]}"><div class="md" aria-hidden="true">${medal[p.rank] || ""}</div><div class="rk">${ord(p.rank)}</div><div class="nm">${esc(p.name)}</div><div class="tt">${p.total.toLocaleString()} pts</div></div>` : "<div></div>").join("");
   const cell = n => n ? n : `<span class="zero">0</span>`;
   const maxPlace = Math.max(5, ...c.days.map(d => d.field));
   const cols = Array.from({ length: maxPlace }, (_, i) => i + 1);
   const rows = s.map(p => `<tr><td>${p.rank}</td><td class="name">${esc(p.name)}</td><td class="tot">${p.total.toLocaleString()}</td><td>${p.played ? Math.round(p.scoreSum / p.played) : "—"}</td>${cols.map(k => `<td>${cell(p.places[k])}</td>`).join("")}<td class="${p.missed ? "missc" : ""}">${cell(p.missed)}</td></tr>`).join("");
   return `
   <section class="card" aria-labelledby="stH">
-    <h2 id="stH">Season standings</h2>
+    <h2 id="stH">Season ${seasonNumber(c.cd)} standings</h2>
     <p class="sub">${c.days.filter(d => d.closed).length} finished dives · today's scores count as they come in</p>
     <div class="podium">${pod}</div>
     <div class="tablewrap"><table>
       <thead><tr><th>#</th><th>Player</th><th>Points</th><th>Avg</th>${cols.map(k => `<th>${ord(k)}</th>`).join("")}<th>Missed</th></tr></thead>
       <tbody>${rows}</tbody>
     </table></div>
-    <p class="legend">Points include the −${CONFIG.MISS_PENALTY} for each missed day. Avg is per dive played. A missed day also counts as a last-place finish for that day. New players are only penalized from the day after they joined.</p>
+    <p class="legend">Points are the total of every dive you've played this season. A missed day scores 0, with no penalty and no placement. Avg is per dive played.</p>
   </section>`;
 }
 
@@ -545,15 +616,25 @@ function viewStats(c) {
     const who = ps.filter(p => fn(p) === max).map(p => p.name);
     return { w: who.join(" & "), d: label(max) };
   };
-  const best = ps.filter(p => p.best).sort((a, b) => b.best.score - a.best.score)[0];
+  const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+  const single = (key, pickHigh) => {
+    const have = ps.filter(p => p[key]);
+    if (!have.length) return { w: "Nobody yet", d: "" };
+    const v = pickHigh ? Math.max(...have.map(p => p[key].score)) : Math.min(...have.map(p => p[key].score));
+    const who = have.filter(p => p[key].score === v);
+    const days = who.map(p => "#" + p[key].day).join(", ");
+    return { w: who.map(p => p.name).join(" & "), d: `${v} on ${days} (${(v * 10).toLocaleString()} m)` };
+  };
   const awards = [
-    ["Most wins", top(p => p.places[1] || 0, n => `${n} first-place finish${n === 1 ? "" : "es"}`)],
-    ["Deepest diver", top(p => p.tiers.D + p.tiers.K, n => `${n} Deep Cuts + Krillions`)],
-    ["Best single dive", best ? { w: best.name, d: `${best.best.score} on #${best.best.day} (${(best.best.score * 10).toLocaleString()} m)` } : { w: "Nobody yet", d: "" }],
-    ["Hot streak", top(p => p.streak, n => `${n} dive${n === 1 ? "" : "s"} in a row`)],
-    ["Class clown", top(p => p.tiers.C, n => `${n} Too Clever answer${n === 1 ? "" : "s"} 🤡`)],
-    ["Plankton enjoyer", top(p => p.tiers.P, n => `${n} Plankton answers`)],
-  ].map(([t, a]) => `<div class="award"><div class="t">${t}</div><div class="w">${esc(a.w)}</div><div class="d">${esc(a.d)}</div></div>`).join("");
+    ["🏆", "Most wins", top(p => p.places[1] || 0, n => `${n} first-place finish${n === 1 ? "" : "es"}`)],
+    ["🌊", "Best single dive", single("best", true)],
+    ["🌟", "Krillion Hunter", top(p => p.tiers.K, n => plural(n, "One in a Krillion answer"))],
+    ["🏮", "Deepest diver", top(p => p.tiers.D, n => plural(n, "Deep Cut"))],
+    ["🔥", "Hot streak", top(p => p.streak, n => `${plural(n, "dive")} in a row`)],
+    ["🫧", "Plankton enjoyer", top(p => p.tiers.P, n => plural(n, "Plankton answer"))],
+    ["✖️", "Whiff King", top(p => p.tiers.X, n => plural(n, "missed answer"))],
+    ["🪨", "Rock Bottom", single("worst", false)],
+  ].map(([i, t, a]) => `<div class="award"><div class="ai" aria-hidden="true">${i}</div><div><div class="t">${t}</div><div class="w">${esc(a.w)}</div><div class="d">${esc(a.d)}</div></div></div>`).join("");
   const order = ["K", "D", "R", "S", "C", "P", "X"];
   const head = order.map(k => `<th class="tierhead" title="${BY_CODE[k].name}"><span>${BY_CODE[k].emoji}</span><br>${BY_CODE[k].short}</th>`).join("");
   const rows = c.standings.map(p => `<tr><td></td><td class="name">${esc(p.name)}</td>${order.map(k => `<td>${p.tiers[k] || '<span class="zero">0</span>'}</td>`).join("")}<td>${p.best ? p.best.score : "—"}</td></tr>`).join("");
@@ -571,7 +652,18 @@ function currentView() {
   return VIEWS.includes(h) ? h : "today";
 }
 
+function loadingHtml() {
+  const row = `<div class="row skel"><span class="place wait"></span><div class="who"><div class="sk sk-a"></div><div class="sk sk-b"></div></div><div class="sk sk-c"></div></div>`;
+  return `<section class="card loading" aria-busy="true"><h2>Surfacing the scores…</h2><p class="sub">Pulling everyone's dives from the trench.</p><div class="rows">${row.repeat(4)}</div></section>`;
+}
 function render() {
+  const v0 = currentView();
+  document.querySelectorAll("nav a").forEach(a => { if (a.dataset.view === v0) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  if (CONFIG.API_URL && !state.serverOk) {
+    $("#banner").innerHTML = state.stale ? `<div class="banner">Can't reach the scoreboard right now. Check your connection, it'll retry in a minute.</div>` : "";
+    $("#view").innerHTML = loadingHtml();
+    return;
+  }
   const ds = dataset();
   const R = roster();
   const c = compute(ds.dives, ds.cd, R);
@@ -592,8 +684,6 @@ function wireToday(c) {
   $("#addToggle").addEventListener("click", () => { state.adding = !state.adding; state.addErr = ""; render(); if (state.adding) $("#newName").focus(); });
   const af = $("#addForm");
   if (af) af.addEventListener("submit", e => { e.preventDefault(); addPlayer($("#newName").value, c); });
-  const pi = $("#pass");
-  if (pi) pi.addEventListener("input", () => { state.pass = pi.value.trim(); try { localStorage.setItem("krillboard-pass", state.pass); } catch (e) {} });
   const ta = $("#paste");
   ta.addEventListener("input", () => { state.draft = ta.value; updatePreview(c); });
   $("#ansToggle").addEventListener("click", () => { state.showAnswers = !state.showAnswers; render(); if (state.showAnswers) $("#answers").focus(); });
@@ -624,12 +714,14 @@ function updatePreview(c) {
     if (p.errors.length) h += `<div class="err">${p.errors.map(esc).join("<br>")}</div>`;
     pv.innerHTML = h;
     ok = !p.errors.length && p.tiers && p.day && !ans.error;
+    const from = seasonStart(c.cd);
+    if (ok && p.day < from) { ok = false; pv.insertAdjacentHTML("beforeend", `<div class="err">Dive #${p.day} was last season. Only dives from #${from} on count now.</div>`); }
   }
   const already = ok && dataset().dives.some(d => d.day === p.day && d.player === state.me);
   btn.textContent = already ? "Replace my dive" : "Submit dive";
   btn.disabled = !(ok && state.me) || state.readOnly;
   hint.textContent = state.readOnly ? "You can view the board, but you don't have permission to post. Ask Srikar to share it with you as an Editor."
-    : !state.me ? "Tap your name first." : ok && p.day < c.cd ? `This is a late post for #${p.day}. It replaces the missed-day penalty.` : "";
+    : !state.me ? "Tap your name first." : ok && p.day < c.cd ? `This is a late post for #${p.day}. It still counts for that day.` : "";
 }
 
 async function addPlayer(raw, c) {
@@ -671,7 +763,6 @@ async function submit(c) {
     toast(`${dive.player}: ${dive.score} points logged for #${dive.day}`);
     render();
   } catch (e) {
-    if (e.code === "bad_passcode") { state.passNeeded = true; render(); toast("Wrong group passcode. Check it and try again."); return; }
     toast(e.message || "Couldn't save that. Check your connection and try again.");
     btn.disabled = false; btn.textContent = "Submit dive";
   }
@@ -684,6 +775,10 @@ function tickClock() {
   $("#clockLeft").textContent = `Closes in ${Math.floor(s / 3600)}h ${String(Math.floor((s % 3600) / 60)).padStart(2, "0")}m`;
 }
 
+setInterval(() => {
+  const el = document.getElementById("resetClock");
+  if (el) el.innerHTML = countdownHtml(secsToReset(currentDay(), secsToMidnight()));
+}, 1000);
 let lastDay = currentDay();
 setInterval(() => {
   tickClock();
@@ -702,6 +797,8 @@ setInterval(() => {
 })();
 
 window.addEventListener("hashchange", render);
+// Show the last scores this device saw right away (full player list included), then refresh from the Sheet.
+if (CONFIG.API_URL) { try { const j = JSON.parse(localStorage.getItem("krillboard-cache-v1") || "null"); if (j && Array.isArray(j.dives)) applyServer(j, true); } catch (e) {} }
 tickClock();
 render();
 
@@ -714,21 +811,23 @@ async function apiGet() {
 }
 async function apiPost(body) {
   // Sent as plain text on purpose: Google Apps Script accepts it without a CORS preflight.
-  const r = await fetch(CONFIG.API_URL, { method: "POST", body: JSON.stringify({ ...body, passcode: state.pass }) });
+  const r = await fetch(CONFIG.API_URL, { method: "POST", body: JSON.stringify(body) });
   const j = await r.json();
   if (!j.ok) throw Object.assign(new Error(j.error || "Couldn't save that."), { code: j.code });
   return j;
 }
-function applyServer(j) {
+const CACHE_KEY = "krillboard-cache-v1";
+function applyServer(j, fromCache) {
+  state.serverOk = true;
+  if (!fromCache) { try { localStorage.setItem(CACHE_KEY, JSON.stringify({ dives: j.dives || [], players: j.players || [] })); } catch (e) {} }
   state.loaded = true;
   state.stale = false;
   state.live = (j.dives || []).filter(d => d && typeof d.player === "string");
   state.rosterDocs = j.players || [];
-  state.passNeeded = !!j.needsPasscode;
 }
 function renderKeepingFocus() {
   const ae = document.activeElement;
-  const id = ae && ["paste", "newName", "pass", "answers"].includes(ae.id) ? ae.id : null;
+  const id = ae && ["paste", "newName", "answers"].includes(ae.id) ? ae.id : null;
   const pos = id ? ae.selectionStart : 0;
   const val = id === "newName" ? ae.value : null;
   render();
@@ -740,7 +839,7 @@ function renderKeepingFocus() {
 async function refresh() {
   if (!CONFIG.API_URL) return;
   try { applyServer(await apiGet()); }
-  catch (e) { state.loaded = true; state.stale = true; }
+  catch (e) { state.stale = true; }
   renderKeepingFocus();
 }
 if (CONFIG.API_URL) {
